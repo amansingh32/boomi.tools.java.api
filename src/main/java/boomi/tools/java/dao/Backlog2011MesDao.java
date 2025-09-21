@@ -5,7 +5,6 @@ import boomi.tools.java.dto.Backlog2011MesResponse;
 import boomi.tools.java.util.DbUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -17,7 +16,7 @@ public class Backlog2011MesDao {
     @Autowired
     private DatabaseConfigService configService;
 
-    public List<Backlog2011MesResponse> fetchBacklogData(LocalDateTime startDate, LocalDateTime endDate, String dbIdentifier, Long id) {
+    public List<Backlog2011MesResponse> fetchBacklogData(LocalDateTime startDate, LocalDateTime endDate, String dbIdentifier, Long id, String procName) {
 
         String url = configService.getUrl(dbIdentifier);
         String username = configService.getUsername(dbIdentifier);
@@ -25,7 +24,7 @@ public class Backlog2011MesDao {
 
         List<Backlog2011MesResponse> responseList = new ArrayList<>();
 
-        String sql = "{call USP_Backlog_2011_MES_Get(?, ?, ?)}";
+        String sql = "{call " + procName + "(?,?,?)}";
 
         try (Connection conn = DbUtil.getConnection(url, username, password);
              CallableStatement stmt = conn.prepareCall(sql)) {
@@ -62,7 +61,7 @@ public class Backlog2011MesDao {
                         res.setDt(rs.getTimestamp("DateTime_Stamp").toLocalDateTime());
                         res.setName(rs.getString("Name"));
                         res.setCount(rs.getInt("Count"));
-
+                        res.setProcedureName(procName);
                         responseList.add(res);
                     }
                 }
@@ -70,7 +69,7 @@ public class Backlog2011MesDao {
             }
         } catch (SQLException e) {
             e.printStackTrace();
-            throw new RuntimeException("Error executing stored procedure", e);
+            throw new RuntimeException("Error executing stored procedure" +procName, e);
         }
         return responseList;
     }

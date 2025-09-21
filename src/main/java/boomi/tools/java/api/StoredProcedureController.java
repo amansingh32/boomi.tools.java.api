@@ -19,17 +19,15 @@ import java.util.List;
 @Tag(name = "Stored Procedure", description = "APIs for executing stored procedures and retrieving backlog data")
 public class StoredProcedureController {
     private final StoredProcedureService spService;
-
     public StoredProcedureController(StoredProcedureService spService) {
         this.spService = spService;
     }
-
     @PostMapping("/execute")
     @Operation(summary = "Execute a stored procedure",  description = "Executes a stored procedure based on the provided database identifier and result set index")
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Procedure executed successfully"), @ApiResponse(responseCode = "400", description = "Invalid input data"), @ApiResponse(responseCode = "500", description = "Internal server error during procedure execution")})
     public ResponseEntity<ProcedureResponseDTO> executeProcedure(@RequestBody ProcedureRequestDTO request) {
 
-        ProcedureResponseDTO response = spService.executeStoredProcedure(request.getDatabaseIdentifier(), request.getResultSetIndex());
+        ProcedureResponseDTO response = spService.executeStoredProcedure(request.getDatabaseIdentifier(),  request.getProcedureName(), request.getResultSetIndex());
         return ResponseEntity.ok(response);
     }
 
@@ -51,9 +49,11 @@ public class StoredProcedureController {
     })
     public ResponseEntity<List<BacklogResponse>> getBacklog(
             @Parameter(description = "Identifier of the database to fetch backlog from", required = true)
-            @RequestParam String databaseIdentifier
+            @RequestParam String databaseIdentifier,
+          @Parameter(description = "Name of the stored procedure to execute", required = true)
+          @RequestParam String procName
     ) {
-        List<BacklogResponse> response = spService.executeBacklogProcedure(databaseIdentifier);
+        List<BacklogResponse> response = spService.executeBacklogProcedure(databaseIdentifier,procName);
         return ResponseEntity.ok(response);
     }
 }

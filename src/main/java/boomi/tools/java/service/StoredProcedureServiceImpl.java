@@ -16,12 +16,12 @@ public class StoredProcedureServiceImpl implements StoredProcedureService {
         this.spDao = spDao;
     }
 
-    public ProcedureResponseDTO executeStoredProcedure(String databaseIdentifier, int resultSetIndex) {
-        return spDao.executeAndFetchResultSet(databaseIdentifier, resultSetIndex);
+    public ProcedureResponseDTO executeStoredProcedure(String databaseIdentifier, String procName,int resultSetIndex) {
+        return spDao.executeAndFetchResultSet(databaseIdentifier,procName, resultSetIndex);
     }
 
     @Override
-    public List<BacklogResponse> executeBacklogProcedure(String databaseIdentifier) {
-        return spDao.executeAndFetchBacklogResult(databaseIdentifier);
+    public List<BacklogResponse> executeBacklogProcedure(String databaseIdentifier,String procName) {
+        return spDao.executeAndFetchBacklogResult(databaseIdentifier , procName);
     }
 }

@@ -6,7 +6,7 @@ import boomi.tools.java.dto.ProcedureResponseDTO;
 import java.util.List;
 
 public interface StoredProcedureService {
-    ProcedureResponseDTO executeStoredProcedure(String databaseIdentifier, int resultSetIndex);
+    ProcedureResponseDTO executeStoredProcedure(String databaseIdentifier,  String procedureName, int resultSetIndex);
 
-    List<BacklogResponse> executeBacklogProcedure(String databaseIdentifier);
+    List<BacklogResponse> executeBacklogProcedure(String databaseIdentifier , String procName);
 }

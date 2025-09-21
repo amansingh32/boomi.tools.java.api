@@ -31,6 +31,25 @@ public class ProcedureRequestDTOA {
             example = "BoomiApp",
             required = true
     )
+    private String procName;
+    private String databaseIdentifier;
+
+    public String getDatabaseIdentifier() {
+        return databaseIdentifier;
+    }
+
+    public void setDatabaseIdentifier(String databaseIdentifier) {
+        this.databaseIdentifier = databaseIdentifier;
+    }
+
+    public String getProcName()
+    {
+        return procName;
+    }
+    public void setProcName(String procName)
+    {
+        this.procName = procName;
+    }
     private String app;
 
     public String getApp() {

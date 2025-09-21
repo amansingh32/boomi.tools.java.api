@@ -21,7 +21,7 @@ public class InboundLogCountDao {
         this.configService = configService;
     }
 
-    public List<InboundLogCount> fetchLogCount(String dbIdentifier) {
+    public List<InboundLogCount> fetchLogCount(String dbIdentifier, String procName) {
         List<InboundLogCount> results = new ArrayList<>();
 
         String url = configService.getUrl(dbIdentifier);
@@ -29,7 +29,7 @@ public class InboundLogCountDao {
         String password = configService.getPassword(dbIdentifier);
 
         try (Connection conn = DbUtil.getConnection(url, username, password);
-             CallableStatement stmt = conn.prepareCall("{call USP_INB_LOG_COUNT}")) {
+             CallableStatement stmt = conn.prepareCall("{call " + procName + " }")) {
 
             boolean hasResults = stmt.execute();
 

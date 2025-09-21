@@ -29,6 +29,7 @@ public class ProcedureResponseDTOA {
     @Schema(description = "Application name associated with the process", example = "BoomiApp")
     private String app;
 
+
     public String getApp() {
         return app;
     }

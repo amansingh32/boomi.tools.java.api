@@ -19,13 +19,16 @@ public class StoredProcedureDaoImpl implements StoredProcedureDao {
     }
 
     @Override
-    public ProcedureResponseDTO executeAndFetchResultSet(String dbIdentifier, int resultSetIndex) {
+    public ProcedureResponseDTO executeAndFetchResultSet(String dbIdentifier,  String procName ,int resultSetIndex) {
         String url = configService.getUrl(dbIdentifier);
         String username = configService.getUsername(dbIdentifier);
         String password = configService.getPassword(dbIdentifier);
 
+
+        String sql = "{call " + procName + "}";
+
         try (Connection conn = DbUtil.getConnection(url, username, password);
-             CallableStatement stmt = conn.prepareCall("{call USP_INB_BACKLOG_Count}")) {
+             CallableStatement stmt = conn.prepareCall(sql)) {
 
             boolean hasResults = stmt.execute();
             int currentIndex = 0;
@@ -47,14 +50,15 @@ public class StoredProcedureDaoImpl implements StoredProcedureDao {
     }
 
     @Override
-    public List<BacklogResponse> executeAndFetchBacklogResult(String dbIdentifier) {
+    public List<BacklogResponse> executeAndFetchBacklogResult(String dbIdentifier, String procName) {
         String url = configService.getUrl(dbIdentifier);
         String username = configService.getUsername(dbIdentifier);
         String password = configService.getPassword(dbIdentifier);
 
+        String sql = "{call " + procName + "}";
         try (
                 Connection conn = DbUtil.getConnection(url, username, password);
-                CallableStatement stmt = conn.prepareCall("{call USP_INB_BACKLOG_Count}");
+                CallableStatement stmt = conn.prepareCall(sql);
                 ResultSet rs = stmt.executeQuery()
         ) {
             return DbUtil.mapBacklogResultSet(rs);

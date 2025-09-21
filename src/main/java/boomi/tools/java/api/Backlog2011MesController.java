@@ -29,6 +29,7 @@ public class Backlog2011MesController {
     @Operation(summary = "Fetch Backlog 2011 MES Data using stored procedure")
     public List<Backlog2011MesResponse> getBacklogData(
             @RequestParam String dbIdentifier,
+            @RequestParam String procName,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime startDate,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime endDate,
             @RequestParam(required = false) Long Id
@@ -36,6 +37,6 @@ public class Backlog2011MesController {
         LocalDateTime localStart = startDate != null ? startDate.atZoneSameInstant(ZoneId.of("Asia/Kolkata")).toLocalDateTime() : null;
         LocalDateTime localEnd = endDate != null ? endDate.atZoneSameInstant(ZoneId.of("Asia/Kolkata")).toLocalDateTime() : null;
 
-        return service.getBacklogData(localStart, localEnd, dbIdentifier, Id);
+        return service.getBacklogData(localStart, localEnd, dbIdentifier, Id, procName);
     }
 }

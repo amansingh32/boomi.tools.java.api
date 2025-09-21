@@ -15,7 +15,7 @@ public class InboundLogCountService {
         this.inboundLogCountDao = inboundLogCountDao;
     }
 
-    public List<InboundLogCount> getLogCount(String dbIdentifier) {
-        return inboundLogCountDao.fetchLogCount(dbIdentifier);
+    public List<InboundLogCount> getLogCount(String dbIdentifier, String procName) {
+        return inboundLogCountDao.fetchLogCount(dbIdentifier, procName);
     }
 }

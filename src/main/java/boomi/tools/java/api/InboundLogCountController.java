@@ -37,8 +37,9 @@ public class InboundLogCountController {
     })
     public List<InboundLogCount> fetchLogCount(
             @Parameter(description = "Name of the database to fetch log counts from", required = true)
-            @RequestParam String db
+            @RequestParam String db,
+            @RequestParam String procName
     ) {
-        return inboundLogCountService.getLogCount(db);
+        return inboundLogCountService.getLogCount(db, procName);
     }
 }

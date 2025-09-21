@@ -18,6 +18,9 @@ public class Backlog2011MesResponse {
     @Schema(description = "Backlog count")
     private Integer count;
 
+    @Schema(description = "Stored procedure used to fetch this record")
+    private String procedureName;
+
     public Long getId() {
         return id;
     }
@@ -48,5 +51,15 @@ public class Backlog2011MesResponse {
 
     public void setCount(Integer count) {
         this.count = count;
+    }
+
+    public String getProcedureName()
+    {
+        return procedureName;
+    }
+
+    public void setProcedureName(String procedureName)
+    {
+        this.procedureName = procedureName;
     }
 }

@@ -19,6 +19,14 @@ public class ProcedureRequestDTO {
     )
 
     private int resultSetIndex;
+    private String procName;
+
+    public String getProcedureName() {
+        return procName;
+    }
+    public void setProcedureName(String procName) {
+        this.procName = procName;
+    }
 
     public ProcedureRequestDTO() {}
 
